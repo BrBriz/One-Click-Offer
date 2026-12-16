@@ -2,7 +2,7 @@
 // @name         One-Click Offer
 // @namespace    https://github.com/BrBriz/One-Click-Offer
 // @homepage     https://github.com/BrBriz
-// @version      3.1.3
+// @version      3.1.4
 // @description  Adds a button on backpack.tf listings that instantly sends the offer.
 // @author       BrBriz
 // @updateURL    https://github.com/BrBriz/One-Click-Offer/raw/main/One-Click-Offer.user.js
@@ -1663,7 +1663,7 @@
     }));
     theirInventory = theirInventory.map((item) => ({ ...item, name: normalizeName(item.name) }));
     if (!params.has("tscript_id")) {
-      const neededItemName = decodeURIComponent(decodeURIComponent(params.get("tscript_name"))).replace("u0023", "#");
+      const neededItemName = normalizeName(decodeURIComponent(decodeURIComponent(params.get("tscript_name"))).replace("u0023", "#"));
       const currencyString = params.get("tscript_price");
       const requestedCount = parseInt(params.get("tscript_count") || "1", 10);
       const strangeParts = params.get("tscript_strangeParts")?.split(",").filter(Boolean) || [];
@@ -1732,7 +1732,7 @@
       if (alert_partial_offer && actualCount < requestedCount) window.alert(`[One-Click-Offer]: Only ${actualCount} of ${requestedCount} items could be added (not enough items, or the currency could not be balanced).`);
     } else {
       const itemId = params.get("tscript_id");
-      const itemName = decodeURIComponent(decodeURIComponent(params.get("tscript_name"))).replace("u0023", "#");
+      const itemName = normalizeName(decodeURIComponent(decodeURIComponent(params.get("tscript_name"))).replace("u0023", "#"));
       const currencyString = params.get("tscript_price");
       const requestedCount = parseInt(params.get("tscript_count") || "1", 10);
       const strangeParts = params.get("tscript_strangeParts")?.split(",").filter(Boolean) || [];

@@ -4,6 +4,10 @@
 
 We use a **X.X.X.x** versioning system
 
+## [3.1.4] - 2026-12-16
+### Fixed
+- Mismatch of items from backpack.tf with prefix "The"
+
 ## [3.1.3] - 2026-11-17
 ### Fixed
 - Buying multiple items like `Non-Craftable The Festivizer` sent an offer for only one

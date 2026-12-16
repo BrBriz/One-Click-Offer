@@ -56,11 +56,11 @@ export async function run() {
         ...item,
         name: normalizeName(item.name)
     }));
-    // tscript_name is in next.backpack.tf style, while Steam says e.g. "Non-Craftable The Festivizer"
+    // names on both sides go through normalizeName: Steam says "Non-Craftable The Festivizer", classic bp.tf sends "The Frying Pan"
     theirInventory = theirInventory.map(item => ({ ...item, name: normalizeName(item.name) }));
 
     if (!params.has("tscript_id")) {
-        const neededItemName = decodeURIComponent(decodeURIComponent(params.get("tscript_name"))).replace("u0023", "#");
+        const neededItemName = normalizeName(decodeURIComponent(decodeURIComponent(params.get("tscript_name"))).replace("u0023", "#"));
         const currencyString = params.get("tscript_price");
         const requestedCount = parseInt(params.get("tscript_count") || "1", 10);
         const strangeParts = params.get("tscript_strangeParts")?.split(',').filter(Boolean) || [];
@@ -143,7 +143,7 @@ export async function run() {
 
     } else {
         const itemId = params.get("tscript_id");
-        const itemName = decodeURIComponent(decodeURIComponent(params.get("tscript_name"))).replace("u0023", "#");
+        const itemName = normalizeName(decodeURIComponent(decodeURIComponent(params.get("tscript_name"))).replace("u0023", "#"));
         const currencyString = params.get("tscript_price");
         const requestedCount = parseInt(params.get("tscript_count") || "1", 10);
         const strangeParts = params.get("tscript_strangeParts")?.split(',').filter(Boolean) || [];
